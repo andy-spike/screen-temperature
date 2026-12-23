@@ -222,15 +222,15 @@ Panel {
   IpcHandler {
     target: root.moduleName
 
-    function open() { root.open() }
-    function close() { root.close() }
-    function show() { root.open() }
-    function hide() { root.close() }
-    function toggle() {
+    function open(): void { root.open() }
+    function close(): void { root.close() }
+    function show(): void { root.open() }
+    function hide(): void { root.close() }
+    function toggle(): string {
       root.saveActive(!root.active)
       return root.active ? "enabled" : "disabled"
     }
-    function status() {
+    function status(): string {
       return JSON.stringify({ enabled: root.active, temperature: root.temperature })
     }
   }
@@ -240,23 +240,23 @@ Panel {
   IpcHandler {
     target: "nightlight"
 
-    function status() {
+    function status(): string {
       return JSON.stringify({ enabled: root.active, temperature: root.temperature })
     }
     // omarchy-toggle-nightlight writes and verifies the daemon before calling
     // this, so one reading is enough to adopt and persist its result.
-    function refresh() {
+    function refresh(): void {
       if (!nightlightRefresh.running) nightlightRefresh.running = true
     }
-    function enable() {
+    function enable(): string {
       root.saveActive(true)
       return root.active ? "enabled" : "disabled"
     }
-    function disable() {
+    function disable(): string {
       root.saveActive(false)
       return "disabled"
     }
-    function toggle() {
+    function toggle(): string {
       root.saveActive(!root.active)
       return root.active ? "enabled" : "disabled"
     }
